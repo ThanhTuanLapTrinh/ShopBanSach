@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiệm Sách Bình Yên</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/shopbansach/static/css/style.css">
+    <link rel="icon" href="/shopbansach/static/images/open-book_2702154.png" type="image/x-icon">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body id="app">
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <a href="home.html"><img src="logo.png" alt="Logo"></a>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm sản phẩm...">
+                <button class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="header-right">
+                <div class="hotline">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>0978 271 387</span>
+                </div>
+                <div class="icons">
+                    <div class="icon-item"><i class="fa-regular fa-heart"></i><span class="badge">0</span></div>
+                    <div class="icon-item"><i class="fa-solid fa-basket-shopping"></i><span class="badge">0</span></div>
+                    <div class="icon-item">
+                        <div class="icon-item user-dropdown">
+                            <i class="fa-regular fa-user"></i>
+                            <ul class="dropdown-content">
+                                <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</a></li>
+                                <li><a href="register.html"><i class="fa-solid fa-user-plus"></i> Đăng ký</a></li>
+                                <!-- <li><a href="#"><i class="fa-solid fa-clock-rotate-left"></i> Đơn hàng</a></li>
+                                <li><a href="#"><i class="fa-solid fa-gear"></i> Tài khoản</a></li> -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li v-for="link in links" :key="link.text">
+                    <a :href="link.url" :class="link.active" @click="changeActive(link)">{{ link.text }}</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="banner">
+        <div class="banner-container">
+            <img src="/shopbansach/static/images/banner.png" alt="Banner Promotion">
+            <div class="banner-content">
+                <!-- <p class="banner-slogan">"Bản lĩnh nằm ở khối óc, ước mơ nằm ở đôi tay"</p> -->
+                <button class="banner-btn">KHÁM PHÁ NGAY</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="flashsale-wrapper">
+            <h2 class="fs-title">FLASH SALE</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="sp1.png" alt="Product">
+                    <div class="p-info">
+                        <p class="p-name">Đừng bao giờ đi ăn một mình</p>
+                        <p class="p-price">71.000đ <span class="old">95.000đ</span></p>
+                        <button class="btn-buy">Tùy chọn</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="sp2.png" alt="Product">
+                    <div class="p-info">
+                        <p class="p-name">Thấu hiểu người mua</p>
+                        <p class="p-price">97.000đ <span class="old">129.000đ</span></p>
+                        <button class="btn-buy">Tùy chọn</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="sp3.png" alt="Product">
+                    <div class="p-info">
+                        <p class="p-name">Quản lý sự thay đổi</p>
+                        <p class="p-price">42.000đ <span class="old">56.000đ</span></p>
+                        <button class="btn-buy">Tùy chọn</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="sp4.png" alt="Product">
+                    <div class="p-info">
+                        <p class="p-name">13 Nguyên tắc nghĩ giàu làm giàu</p>
+                        <p class="p-price">86.000đ <span class="old">115.000đ</span></p>
+                        <button class="btn-buy">Tùy chọn</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-container">
+            <!-- <div class="featured-title-container">
+                <h1 class="featured-title">SÁCH NỔI BẬT</h1>
+                <p class="featured-content">
+                    Khám phá những cuốn sách hay nhất được tuyển chọn kỹ lưỡng dành cho bạn. Những tác phẩm
+                    nổi bật này không chỉ mang lại kiến thức bổ ích mà còn truyền cảm hứng và mở rộng tầm
+                    nhìn của bạn về thế giới xung quanh. Hãy để những trang sách này dẫn dắt bạn vào những cuộc
+                    phiêu lưu kỳ thú và những trải nghiệm đáng nhớ.
+                </p>
+            </div> -->
+
+            <div class="featured-product-list">
+                <!-- <div class="featured-product-item">
+                    <div class="featured-product-image">
+                        <span class="featured-discount-tag">- 25%</span>
+                        <img src="sp1.png" alt="Sách">
+                    </div>
+                    <div class="featured-product-info">
+                        <h2 class="featured-product-title">Đừng bao giờ đi ăn một mình</h2>
+                        <div class="featured-price-container">
+                            <span class="featured-current-price">71.000đ</span>
+                            <span class="featured-old-price">95.000đ</span>
+                        </div>
+                        <button class="btn-order">🛒 Đặt hàng ngay</button>
+                    </div>
+                </div>
+
+                <div class="featured-product-item">
+                    <div class="featured-product-image">
+                        <span class="featured-discount-tag">- 25%</span>
+                        <img src="sp2.png" alt="Sách">
+                    </div>
+                    <div class="featured-product-info">
+                        <h2 class="featured-product-title">Thấu hiểu người mua</h2>
+                        <div class="featured-price-container">
+                            <span class="featured-current-price">97.000đ</span>
+                            <span class="featured-old-price">129.000đ</span>
+                        </div>
+                        <button class="btn-order">Đặt hàng ngay</button>
+                    </div>
+                </div> -->
+                <div class="no-products">
+                    <div class="no-products-icon">
+                        <i class="fa-regular fa-face-frown"></i>
+                    </div>
+                    <h3>Hiện tại chưa có sản phẩm nổi bật nào</h3>
+                    <p>Vui lòng quay lại sau hoặc khám phá các danh mục khác của chúng tôi.</p>
+                    <a href="#" class="btn-back-home">Tiếp tục mua sắm</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-container">
+            <div class="product-header">
+                <h2 class="product-title">SÁCH VĂN HỌC</h2>
+                <a href="#" class="view-more">Xem thêm</a>
+            </div>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="sp1.png" alt="Sách">
+                        <div class="overlay">
+                            <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+                            <button class="icon-btn search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+                    <h3 class="product-name">Đừng bao giờ đi ăn một mình</h3>
+                    <p class="price-new">71.000đ <span class="price-old">95.000đ</span></p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="sp2.png" alt="Sách">
+                        <div class="overlay">
+                            <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+                            <button class="icon-btn search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+                    <h3 class="product-name">Thấu hiểu người mua</h3>
+                    <p class="price-new">97.000đ <span class="price-old">129.000đ</span></p>
+                </div>
+
+                <div class="product-card active">
+                    <div class="product-image">
+                        <img src="sp3.png" alt="Sách">
+                        <div class="overlay">
+                            <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+                            <button class="icon-btn search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+                    <h3 class="product-name">Quản lý sự thay đổi</h3>
+                    <p class="price-new">42.000đ <span class="price-old">56.000đ</span></p>
+                </div>
+
+                <div class="product-card active">
+                    <div class="product-image">
+                        <img src="sp4.png" alt="Sách">
+                        <div class="overlay">
+                            <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+                            <button class="icon-btn search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+                    <h3 class="product-name">Quản lý sự thay đổi</h3>
+                    <p class="price-new">42.000đ <span class="price-old">56.000đ</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-container">
+            <div class="service-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <p>Giao hàng miễn phí</p>
+            </div>
+            <div class="service-item">
+                <i class="fa-solid fa-box-open"></i>
+                <p>Đặt hàng nhanh chóng</p>
+            </div>
+            <div class="service-item">
+                <i class="fa-solid fa-medal"></i>
+                <p>Giá tiêu chuẩn</p>
+            </div>
+            <div class="service-item">
+                <i class="fa-solid fa-rotate-left"></i>
+                <p>Đổi trả trong 3 ngày</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="newsletter-section">
+            <div class="newsletter-container">
+                <h2>Đăng ký email để nhận được ưu đãi mới nhất của chúng tôi</h2>
+                <p>Rất hân hạnh được phục vụ bạn. Chúc bạn có trải nghiệm tuyệt vời về dịch vụ của Stationery</p>
+                <div class="input-group">
+                    <input type="email" placeholder="Nhập email của bạn tại đây...">
+                    <button class="btn-newsletter">ĐĂNG KÝ NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main">
+            <div class="footer-overlay">
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-col info">
+                            <h2 class="footer-logo">BOOK<span>SHOP</span></h2>
+                            <p>Lựa chọn số 1 cho tủ sách của bạn.</p>
+                            <ul>
+                                <li><i class="fa-solid fa-location-dot"></i> Tầng 6, Tòa nhà Ladeco, Hà Nội</li>
+                                <li><i class="fa-solid fa-phone"></i> 1900 6750</li>
+                                <li><i class="fa-solid fa-envelope"></i> support@thebookstore.vn</li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h3>TÌM HIỂU THÊM</h3>
+                            <ul>
+                                <li><a href="#">Trang chủ</a></li>
+                                <li><a href="#">Giới thiệu</a></li>
+                                <li><a href="#">Sản phẩm</a></li>
+                                <li><a href="#">Tin tức</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col social">
+                            <h3>THEO DÕI CHÚNG TÔI</h3>
+                            <div class="social-icons">
+                                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                            </div>
+                            <h3 style="margin-top: 20px;">THANH TOÁN</h3>
+                            <img src="https://via.placeholder.com/150x40?text=Visa+Mastercard" alt="Payment"
+                                class="payment-img">
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom">
+                        <p>@ Bản quyền thuộc về Awesome Team | Cung cấp bởi TuanTranDeveloper</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="/shopbansach/static/js/home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tất cả sản phẩm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/shopbansach/static/css/style.css">
+    <link rel="icon" href="/shopbansach/static/images/open-book_2702154.png" type="image/x-icon">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body id="app">
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <a href="/shopbansach/templates/home.html"><img src="/shopbansach/static/images/logo.png" alt="Logo"></a>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Tìm kiếm sản phẩm...">
+                <button class="btn-search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="header-right">
+                <div class="hotline">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>0978 271 387</span>
+                </div>
+                <div class="icons">
+                    <div class="icon-item"><i class="fa-regular fa-heart"></i><span class="badge">0</span></div>
+                    <div class="icon-item"><i class="fa-solid fa-basket-shopping"></i><span class="badge">0</span></div>
+                    <div class="icon-item">
+                        <div class="icon-item user-dropdown">
+                            <i class="fa-regular fa-user"></i>
+                            <ul class="dropdown-content">
+                                <li><a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</a></li>
+                                <li><a href="register.html"><i class="fa-solid fa-user-plus"></i> Đăng ký</a></li>
+                                <!-- <li><a href="#"><i class="fa-solid fa-clock-rotate-left"></i> Đơn hàng</a></li>
+                                <li><a href="#"><i class="fa-solid fa-gear"></i> Tài khoản</a></li> -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar"> 
+        <div class="container">
+            <ul class="nav-links">
+                <li v-for="link in links">
+                    <a :href="link.url" :class="link.actve" @click="changeActive(link)">{{ link.text }}</a>
+                </li>
+                <li>
+                    
+                </li>
+                <!-- <li><a href="about.html">{{ link[1] }}</a></li>
+                <li><a href="#">{{ link[2] }} <i class="fa-solid fa-chevron-down"></i></a></li>
+                <li><a href="news.html">{{ link[3] }}</a></li>
+                <li><a href="contact.html">{{ link[4] }}</a></li> -->
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="contact-banner">
+            <div class="banner-overlay">
+                <div class="banner-content">
+                    <nav class="breadcrumb">
+                        <a href="#">Trang chủ</a> <span>/</span> <a href="#" class="active">Tất cả sản phẩm</a>
+                    </nav>
+                    <h1>TẤT CẢ SẢN PHẨM</h1>
+                </div>
+            </div>
+        </section>
+        <h2 style="font-size: 30px; padding: 5px; text-align: center; margin-top: 20px;">TẤT CẢ SÁCH</h2>
+        <div class="container main-layout">
+            <div class="product-title"></div>
+            <aside class="aside">
+                <div class="aside-item">
+                    <h2 class="aside-title">Danh mục sách</h2>
+                    <ul class="aside-links">
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li class="aside-has-submenu">
+                            <a href="#">Sản phẩm <i class="fa-solid fa-chevron-down"></i></a>
+                        </li>
+                        <li><a href="#">Tin tức</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="aside-item">
+                    <h2 class="aside-title">Nhà xuất bản</h2>
+                    <div class="aside-checkbox-group">
+                        <label class="aside-checkbox-label"><input type="checkbox"><span>Mike George</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"><span>Brian Tracy</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"><span>Đặng Quốc Bảo</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"><span>Kim Ryeo</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"><span>Vương Quyên</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"><span>Hoàng Mai Quyên</span></label>
+                        <label class="aside-checkbox-label">
+                            <input type="checkbox">
+                            <span>Marissa Meyer</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="aside-item">
+                    <h2 class="aside-title">Tác giả</h2>
+                    <div class="aside-checkbox-group">
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>Sách thườngthức</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>Sách kinh tế</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>Sách kỹ năng</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>Sách thiếu nhi</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>Sách tuổi teen</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>Sách văn học</span></label>
+                    </div>
+                </div>
+
+                <div class="aside-item">
+                    <h2 class="aside-title">Giá cả</h2>
+                    <div class="aside-checkbox-group">
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>Giá dưới
+                                100.000đ</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>100.000đ -
+                                200.000đ</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>200.000đ -
+                                300.000đ</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>300.000đ -
+                                500.000đ</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>500.000đ -
+                                1.000.000đ</span></label>
+                        <label class="aside-checkbox-label"><input type="checkbox"> <span>Giá trên
+                                1.000.000đ</span></label>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="page-product-container">
+
+                <div class="page-product-header">
+                    <div class="filter-container">
+                        <span style="font-weight: bold;">Ưu tiên xem:</span>
+                        <input class="radio-btn" type="radio" name="newProduct" id="newProduct"><span
+                            class="radio-title">Hàng mới nhất</span>
+                        <input class="radio-btn" type="radio" name="oldProduct" id="oldProduct"><span
+                            class="radio-title">Hàng cũ nhất</span>
+                        <input class="radio-btn" type="radio" name="increasePrice" id="increasePrice"><span
+                            class="radio-title">Giá tăng dần</span>
+                        <input class="radio-btn" type="radio" name="decreasePrice" id="decreasePrice"><span
+                            class="radio-title">Giá giảm dần</span>
+                    </div>
+                </div>
+
+
+                <div class="page-product-grid">
+
+                    <div class="page-product-card" v-for="books in filteredBooks" :key="book.id">
+                        <div class="product-image">
+                            <img src="sp1.png" alt="Sách">
+                            <div class="page-product-overlay">
+                                <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+                                <button class="icon-btn search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
+                        </div>
+                        <h3 class="page-product-name">Đừng bao giờ đi ăn một mình</h3>
+                        <p class="page-price-new">71.000đ <span class="price-old">95.000đ</span></p>
+                    </div>
+
+                    <div class="page-product-card">
+                        <div class="product-image">
+                            <img src="sp2.png" alt="Sách">
+                            <div class="page-product-overlay">
+                                <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+                                <button class="icon-btn search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
+                        </div>
+                        <h3 class="page-product-name">Thấu hiểu người mua</h3>
+                        <p class="page-price-new">97.000đ <span class="price-old">129.000đ</span></p>
+                    </div>
+
+                    <div class="page-product-card active">
+                        <div class="product-image">
+                            <img src="sp3.png" alt="Sách">
+                            <div class="page-product-overlay">
+                                <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+                                <button class="icon-btn search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
+                        </div>
+                        <h3 class="page-product-name">Quản lý sự thay đổi</h3>
+                        <p class="page-price-new">42.000đ <span class="price-old">56.000đ</span></p>
+                    </div>
+
+                    <div class="page-product-card active">
+                        <div class="product-image">
+                            <img src="sp4.png" alt="Sách">
+                            <div class="page-product-overlay">
+                                <button class="icon-btn"><i class="fa-solid fa-cart-shopping"></i></button>
+                                <button class="icon-btn search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
+                        </div>
+                        <h3 class="page-product-name">Quản lý sự thay đổi</h3>
+                        <p class="page-price-new">42.000đ <span class="price-old">56.000đ</span></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-main">
+            <div class="footer-overlay">
+                <div class="container">
+                    <div class="footer-content">
+                        <div class="footer-col info">
+                            <h2 class="footer-logo">BOOK<span>SHOP</span></h2>
+                            <p>Lựa chọn số 1 cho tủ sách của bạn.</p>
+                            <ul>
+                                <li><i class="fa-solid fa-location-dot"></i> Tầng 6, Tòa nhà Ladeco, Hà Nội</li>
+                                <li><i class="fa-solid fa-phone"></i> 1900 6750</li>
+                                <li><i class="fa-solid fa-envelope"></i> support@thebookstore.vn</li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <h3>TÌM HIỂU THÊM</h3>
+                            <ul>
+                                <li><a href="#">Trang chủ</a></li>
+                                <li><a href="#">Giới thiệu</a></li>
+                                <li><a href="#">Sản phẩm</a></li>
+                                <li><a href="#">Tin tức</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col social">
+                            <h3>THEO DÕI CHÚNG TÔI</h3>
+                            <div class="social-icons">
+                                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                            </div>
+                            <h3 style="margin-top: 20px;">THANH TOÁN</h3>
+                            <img src="https://via.placeholder.com/150x40?text=Visa+Mastercard" alt="Payment"
+                                class="payment-img">
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom">
+                        <p>@ Bản quyền thuộc về Awesome Team | Cung cấp bởi TuanTranDeveloper</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="/shopbansach/static/js/home.js"></script>
+</body>
+
+</html>

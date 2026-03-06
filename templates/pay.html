@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán - Tiệm Sách Bình Yên</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/shopbansach/static/css/style.css">
+    <link rel="icon" href="open-book_2702154.png" type="image/x-icon">
+</head>
+<body>
+
+<div class="checkout-container">
+    <div class="left-col">
+        <h1 class="logo-payments">Tiệm Sách Bình Yên</h1>
+        
+        <div class="section-flex">
+            <div class="shipping-info">
+                <div class="header-inline">
+                    <h3>Thông tin nhận hàng</h3>
+                    <a href="#" class="login-link">👤 Đăng nhập</a>
+                </div>
+                <input type="email" placeholder="Email">
+                <input type="text" placeholder="Họ và tên">
+                <input type="tel" placeholder="Số điện thoại (tùy chọn)">
+                <input type="text" placeholder="Địa chỉ (tùy chọn)">
+                <select><option>Tỉnh thành</option></select>
+                <select><option>Quận huyện (tùy chọn)</option></select>
+                <textarea placeholder="Ghi chú (tùy chọn)"></textarea>
+            </div>
+
+            <div class="payment-shipping">
+                <div class="box-section">
+                    <h3>Vận chuyển</h3>
+                    <div class="alert-box">Vui lòng nhập thông tin giao hàng</div>
+                </div>
+
+                <div class="box-section">
+                    <h3>Thanh toán</h3>
+                    <div class="payment-method">
+                        <label>
+                            <input type="radio" checked>
+                            Thanh toán khi giao hàng (COD)
+                            <span class="icon">💵</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-col">
+        <h3>Đơn hàng (3 sản phẩm)</h3>
+        <hr>
+        
+        <div class="order-item">
+            <div class="item-img" data-qty="3">
+                <img src="https://via.placeholder.com/50" alt="product">
+            </div>
+            <span class="item-name">Thấu hiểu người mua</span>
+            <span class="item-price">291.000đ</span>
+        </div>
+
+        <div class="discount-box">
+            <input type="text" placeholder="Nhập mã giảm giá">
+            <button>Áp dụng</button>
+        </div>
+
+        <div class="summary">
+            <div class="summary-line">
+                <span>Tạm tính</span>
+                <span>291.000đ</span>
+            </div>
+            <div class="summary-line">
+                <span>Phí vận chuyển</span>
+                <span>-</span>
+            </div>
+            <hr>
+            <div class="summary-line total">
+                <span>Tổng cộng</span>
+                <span class="total-price">291.000đ</span>
+            </div>
+        </div>
+
+        <div class="footer-btns">
+            <a href="#">‹ Quay về giỏ hàng</a>
+            <button class="btn-checkout">ĐẶT HÀNG</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
